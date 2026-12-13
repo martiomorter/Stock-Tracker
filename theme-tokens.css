@@ -1,0 +1,551 @@
+/* ==========================================================================
+   THEME TOKEN SYSTEM — 4 Themes
+   ==========================================================================
+   Each theme: neutral ramp (4 surfaces), accent, semantic colors, type, signature
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. TERMINAL (default) — precise, dense, fast
+   World: trading floor, monospace, flicker
+   Accent: white #f0f3f6
+   Moment: chart (candles, MAs, volume)
+   Signature: live pulse dot
+   Type: System UI + System Mono
+   -------------------------------------------------------------------------- */
+:root[data-theme="terminal"] {
+  color-scheme: dark;
+
+  /* Neutral ramp — cool slate */
+  --bg: #0a0e13;
+  --panel: #0e141a;
+  --panel-2: #131b24;
+  --panel-3: #0b1016;
+  --border: #243040;
+  --border-strong: #2f3e4f;
+  --text: #eef1f4;
+  --muted: #7a8a9a;
+  --muted-strong: #94a3b3;
+  --dim: #5a6a7a;
+  --soft: #b8c3d1;
+  --hover: #1c2632;
+  --hover-strong: #22303f;
+  --active: #1f2a3a;
+  --active-border: #2c3e50;
+  --on-active: #f0f3f6;
+
+  /* Accent — crisp white */
+  --accent: #f0f3f6;
+  --accent-rgb: 240, 243, 246;
+  --accent-hover: #ffffff;
+  --accent-soft: rgba(240, 243, 246, 0.12);
+  --accent-strong: rgba(240, 243, 246, 0.25);
+  --solid: #f0f3f6;
+  --solid-hover: #ffffff;
+  --on-solid: #0d0f12;
+
+  /* Preview swatch colors */
+  --preview-bg: #0a0e13;
+  --preview-panel: #111820;
+  --preview-accent: #f0f3f6;
+
+  /* Semantic — toned to palette */
+  --up-rgb: 47, 207, 134;
+  --down-rgb: 255, 102, 117;
+  --up: rgb(var(--up-rgb));
+  --down: rgb(var(--down-rgb));
+  --green: var(--up);
+  --green-rgb: var(--up-rgb);
+  --red: var(--down);
+  --red-rgb: var(--down-rgb);
+
+  /* Moving averages — neutral, dash-separated */
+  --ma9-rgb: 240, 184, 75;
+  --ma20-rgb: 90, 167, 255;
+  --ma50-rgb: 199, 146, 234;
+  --ma9: rgb(var(--ma9-rgb));
+  --ma20: rgb(var(--ma20-rgb));
+  --ma50: rgb(var(--ma50-rgb));
+  --ma9-dash: none;
+  --ma20-dash: 6 3;
+  --ma50-dash: 2 3;
+
+  /* VWAP — distinct teal */
+  --ma-vwap-rgb: 45, 184, 184;
+  --ma-vwap: rgb(var(--ma-vwap-rgb));
+  --ma-vwap-dash: 4 4;
+
+  /* Chart */
+  --chart-grid: rgba(255,255,255,.035);
+  --chart-axis: rgba(180,195,210,.55);
+  --chart-axis-dim: rgba(180,195,210,.45);
+  --chart-base: rgba(255,255,255,.14);
+  --pre-band: rgba(212, 168, 67, 0.04);
+  --post-band: rgba(255, 102, 117, 0.04);
+
+  /* Shadows */
+  --shadow-pop: 0 16px 48px rgba(0,0,0,.45);
+  --shadow-modal: 0 24px 64px rgba(0,0,0,.55);
+  --shadow-toast: 0 10px 30px rgba(0,0,0,.4);
+  --shadow-btn: 0 1px 2px rgba(0,0,0,.2), 0 0 0 1px rgba(255,255,255,.03) inset;
+  --shadow-btn-hover: 0 3px 8px rgba(0,0,0,.25), 0 0 0 1px rgba(255,255,255,.05) inset;
+  --shadow-btn-active: 0 2px 4px rgba(0,0,0,.25) inset;
+
+  /* Type — System fonts only */
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+  --font-figures: ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+  --font-display: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   2. NIGHT WATCH — calm, low-glare, focused
+   World: dark water, instruments, 3am
+   Accent: cyan #22d3ee
+   Moment: chart glows on crosshair hover
+   Signature: cursor crosshair follows price
+   Type: System UI + System Mono
+   -------------------------------------------------------------------------- */
+:root[data-theme="nightwatch"] {
+  color-scheme: dark;
+
+  /* Neutral ramp — deep ink */
+  --bg: #05080d;
+  --panel: #080c13;
+  --panel-2: #0d121c;
+  --panel-3: #060a11;
+  --border: #1a2533;
+  --border-strong: #233145;
+  --text: #e8f0f8;
+  --muted: #6b8ba4;
+  --muted-strong: #8aaec8;
+  --dim: #4a6b85;
+  --soft: #a8c8e8;
+  --hover: #0e1828;
+  --hover-strong: #142238;
+  --active: #101d30;
+  --active-border: #1a2e4a;
+  --on-active: #eef5fb;
+
+  /* Accent — electric cyan */
+  --preview-bg: #05080d;
+  --preview-panel: #0b0f16;
+  --preview-accent: #22d3ee;
+  --accent: #22d3ee;
+  --accent-rgb: 34, 211, 238;
+  --accent-hover: #5ce8f5;
+  --accent-soft: rgba(34, 211, 238, 0.1);
+  --accent-strong: rgba(34, 211, 238, 0.22);
+  --solid: #22d3ee;
+  --solid-hover: #5ce8f5;
+  --on-solid: #05080d;
+
+  /* Semantic — cooler tones */
+  --up-rgb: 34, 211, 238;
+  --down-rgb: 255, 102, 117;
+  --up: rgb(var(--up-rgb));
+  --down: rgb(var(--down-rgb));
+  --green: var(--up);
+  --green-rgb: var(--up-rgb);
+  --red: var(--down);
+  --red-rgb: var(--down-rgb);
+
+  /* Moving averages — cyan family, dash-separated */
+  --ma9-rgb: 240, 184, 75;
+  --ma20-rgb: 34, 211, 238;
+  --ma50-rgb: 139, 92, 246;
+  --ma9: rgb(var(--ma9-rgb));
+  --ma20: rgb(var(--ma20-rgb));
+  --ma50: rgb(var(--ma50-rgb));
+  --ma9-dash: none;
+  --ma20-dash: 6 3;
+  --ma50-dash: 2 3;
+
+  /* VWAP — distinct orange/amber */
+  --ma-vwap-rgb: 249, 168, 37;
+  --ma-vwap: rgb(var(--ma-vwap-rgb));
+  --ma-vwap-dash: 4 4;
+
+  /* Chart — subtle glow on interaction */
+  --chart-grid: rgba(34, 211, 238, 0.04);
+  --chart-axis: rgba(168, 200, 232, 0.5);
+  --chart-axis-dim: rgba(168, 200, 232, 0.35);
+  --chart-base: rgba(34, 211, 238, 0.12);
+  --pre-band: rgba(34, 211, 238, 0.03);
+  --post-band: rgba(255, 102, 117, 0.03);
+
+  /* Shadows — deeper, no blur glow */
+  --shadow-pop: 0 20px 60px rgba(0,0,0,.6);
+  --shadow-modal: 0 28px 80px rgba(0,0,0,.7);
+  --shadow-toast: 0 12px 40px rgba(0,0,0,.55);
+  --shadow-btn: 0 1px 2px rgba(0,0,0,.25), 0 0 0 1px rgba(34,211,238,.05) inset;
+  --shadow-btn-hover: 0 3px 10px rgba(0,0,0,.3), 0 0 0 1px rgba(34,211,238,.1) inset;
+  --shadow-btn-active: 0 2px 5px rgba(0,0,0,.3) inset;
+
+  /* Type — System fonts only */
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+  --font-figures: ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+  --font-display: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   3. LEDGER — warm, crafted, deliberate
+   World: paper, ink, desk lamp, worn leather
+   Accent: amber #c8740e
+   Moment: one rendered journal spread / hand-drawn underline on key figure
+   Signature: hand-drawn underline on the one number that matters
+   Type: System UI + System Mono
+   -------------------------------------------------------------------------- */
+:root[data-theme="ledger"] {
+  color-scheme: dark;
+
+  /* Neutral ramp — warm paper/ink */
+  --bg: #1a1612;
+  --panel: #1e1914;
+  --panel-2: #27211c;
+  --panel-3: #181410;
+  --border: #3d3226;
+  --border-strong: #4a3d2e;
+  --text: #f5efe7;
+  --muted: #a89d8a;
+  --muted-strong: #c4b8a0;
+  --dim: #8a7d68;
+  --soft: #d4c8b0;
+  --hover: #2f271d;
+  --hover-strong: #3a3023;
+  --active: #352c20;
+  --active-border: #443a2c;
+  --on-active: #faf8f3;
+
+  /* Accent — aged amber */
+  --accent: #c8740e;
+  --accent-rgb: 200, 116, 14;
+  --accent-hover: #e88d1a;
+  --accent-soft: rgba(200, 116, 14, 0.1);
+  --accent-strong: rgba(200, 116, 14, 0.22);
+  --solid: #c8740e;
+  --solid-hover: #e88d1a;
+  --on-solid: #1a1612;
+
+  /* Semantic — warm toned */
+  --up-rgb: 60, 180, 120;
+  --down-rgb: 220, 80, 90;
+  --up: rgb(var(--up-rgb));
+  --down: rgb(var(--down-rgb));
+  --green: var(--up);
+  --green-rgb: var(--up-rgb);
+  --red: var(--down);
+  --red-rgb: var(--down-rgb);
+
+  /* Moving averages — earth tones, dash-separated */
+  --ma9-rgb: 240, 184, 75;
+  --ma20-rgb: 200, 116, 14;
+  --ma50-rgb: 100, 160, 200;
+  --ma9: rgb(var(--ma9-rgb));
+  --ma20: rgb(var(--ma20-rgb));
+  --ma50: rgb(var(--ma50-rgb));
+  --ma9-dash: none;
+  --ma20-dash: 6 3;
+  --ma50-dash: 2 3;
+
+  /* VWAP — distinct green */
+  --ma-vwap-rgb: 60, 180, 120;
+  --ma-vwap: rgb(var(--ma-vwap-rgb));
+  --ma-vwap-dash: 4 4;
+
+  /* Chart — paper texture feel */
+  --chart-grid: rgba(138, 125, 104, 0.06);
+  --chart-axis: rgba(212, 200, 176, 0.5);
+  --chart-axis-dim: rgba(212, 200, 176, 0.35);
+  --chart-base: rgba(200, 116, 14, 0.1);
+  --pre-band: rgba(200, 116, 14, 0.04);
+  --post-band: rgba(220, 80, 90, 0.04);
+
+  /* Shadows — softer, lamp-lit */
+  --shadow-pop: 0 12px 40px rgba(0,0,0,.5);
+  --shadow-modal: 0 20px 60px rgba(0,0,0,.55);
+  --shadow-toast: 0 8px 28px rgba(0,0,0,.45);
+  --shadow-btn: 0 1px 2px rgba(0,0,0,.18), 0 0 0 1px rgba(200,116,14,.08) inset;
+  --shadow-btn-hover: 0 3px 8px rgba(0,0,0,.22), 0 0 0 1px rgba(200,116,14,.15) inset;
+  --shadow-btn-active: 0 2px 4px rgba(0,0,0,.2) inset;
+
+  /* Type — System fonts only */
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+  --font-figures: ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+  --font-display: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Preview swatch colors */
+  --preview-bg: #1a1612;
+  --preview-panel: #241e18;
+  --preview-accent: #c8740e;
+}
+
+/* --------------------------------------------------------------------------
+   4. MORNING BRIEF — editorial, readable, human
+   World: broadsheet, coffee, sunlight
+   Accent: coral #f97316
+   Moment: micro sparkline per row
+   Signature: Newsreader serif headlines, generous whitespace
+   Type: System UI + System Mono
+   -------------------------------------------------------------------------- */
+:root[data-theme="morningbrief"] {
+  color-scheme: light;
+
+  /* Neutral ramp — warm paper light */
+  --bg: #f5f5f5;
+  --panel: #fafafa;
+  --panel-2: #f0eee9;
+  --panel-3: #e8e5df;
+  --border: #dcd6cc;
+  --border-strong: #c8c0b4;
+  --text: #1a1816;
+  --muted: #6b645c;
+  --muted-strong: #524d45;
+  --dim: #8a8278;
+  --soft: #4a453e;
+  --hover: #efe9e2;
+  --hover-strong: #e5ddd4;
+  --active: #e5ddd4;
+  --active-border: #d4cabf;
+  --on-active: #1a1816;
+
+  /* Accent — morning coral */
+  --accent: #f97316;
+  --accent-rgb: 249, 115, 22;
+  --accent-hover: #ea580c;
+  --accent-soft: rgba(249, 115, 22, 0.1);
+  --accent-strong: rgba(249, 115, 22, 0.2);
+  --solid: #f97316;
+  --solid-hover: #ea580c;
+  --on-solid: #ffffff;
+
+  /* Semantic — clear on light */
+  --up-rgb: 16, 140, 80;
+  --down-rgb: 200, 50, 60;
+  --up: rgb(var(--up-rgb));
+  --down: rgb(var(--down-rgb));
+  --green: var(--up);
+  --green-rgb: var(--up-rgb);
+  --red: var(--down);
+  --red-rgb: var(--down-rgb);
+
+  /* Moving averages — editorial tones */
+  --ma9-rgb: 240, 184, 75;
+  --ma20-rgb: 249, 115, 22;
+  --ma50-rgb: 30, 120, 180;
+  --ma9: rgb(var(--ma9-rgb));
+  --ma20: rgb(var(--ma20-rgb));
+  --ma50: rgb(var(--ma50-rgb));
+  --ma9-dash: none;
+  --ma20-dash: 6 3;
+  --ma50-dash: 2 3;
+
+  /* VWAP — distinct purple */
+  --ma-vwap-rgb: 139, 92, 246;
+  --ma-vwap: rgb(var(--ma-vwap-rgb));
+  --ma-vwap-dash: 4 4;
+
+  /* Chart — clean, editorial */
+  --chart-grid: rgba(26, 24, 22, 0.05);
+  --chart-axis: rgba(26, 24, 22, 0.45);
+  --chart-axis-dim: rgba(26, 24, 22, 0.3);
+  --chart-base: rgba(249, 115, 22, 0.12);
+  --pre-band: rgba(249, 115, 22, 0.06);
+  --post-band: rgba(200, 50, 60, 0.06);
+
+  /* Shadows — light, paper-like */
+  --shadow-pop: 0 4px 20px rgba(26,24,22,.12);
+  --shadow-modal: 0 12px 40px rgba(26,24,22,.15);
+  --shadow-toast: 0 4px 16px rgba(26,24,22,.1);
+  --shadow-btn: 0 1px 2px rgba(26,24,22,.1), 0 0 0 1px rgba(249,115,22,.1) inset;
+  --shadow-btn-hover: 0 3px 8px rgba(26,24,22,.15), 0 0 0 1px rgba(249,115,22,.15) inset;
+  --shadow-btn-active: 0 2px 4px rgba(26,24,22,.12) inset;
+
+  /* Type — System fonts only */
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+  --font-figures: ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+  --font-display: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Preview swatch colors */
+  --preview-bg: #fafafa;
+  --preview-panel: #ffffff;
+  --preview-accent: #f97316;
+}
+
+/* ==========================================================================
+   SHARED TOKENS (spacing, radius, icons, transitions — same across themes)
+   ========================================================================== */
+:root {
+  /* Spacing — 4px grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Component heights */
+  --height-control: 32px;
+  --height-control-lg: 36px;
+  --height-row: 32px;
+  --height-row-lg: 36px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
+
+  /* Icons */
+  --icon-sm: 16px;
+  --icon-md: 18px;
+  --icon-lg: 20px;
+
+  /* Transitions */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 120ms;
+  --duration-normal: 180ms;
+  --duration-slow: 300ms;
+
+  /* Common semantic */
+  --neutral: #5a6a7a;
+  --danger-hover: #2d1b1f;
+  --crosshair: rgba(255,255,255,.18);
+  --tooltip-bg: rgba(10,14,19,.96);
+  --message-bg: rgba(17,24,32,.8);
+  --backdrop: rgba(5,8,12,.7);
+  --toast-bg: #161d26;
+  --toast-text: #eef1f4;
+  --line-soft: rgba(255,255,255,.04);
+  --line-faint: rgba(255,255,255,.025);
+  --wash: rgba(212, 168, 67, 0.03);
+  --wash-2: rgba(212, 168, 67, 0.06);
+  --scroll: #2f3e4f;
+  --font-weight: 400;
+}
+
+/* Light theme overrides for Morning Brief shared tokens */
+:root[data-theme="morningbrief"] {
+  --neutral: #9aa5b3;
+  --danger-hover: #fde4e7;
+  --crosshair: rgba(26,24,22,.3);
+  --tooltip-bg: rgba(255,255,255,.97);
+  --message-bg: rgba(255,255,255,.82);
+  --backdrop: rgba(30,40,55,.4);
+  --toast-bg: #1a1816;
+  --toast-text: #fafafa;
+  --line-soft: rgba(26,24,22,.08);
+  --line-faint: rgba(26,24,22,.05);
+  --wash: rgba(26,24,22,.03);
+  --wash-2: rgba(26,24,22,.045);
+  --scroll: #b7c2d0;
+}
+
+/* Color-blind mode (can layer on any theme) */
+:root[data-colours="cb"] {
+  --up-rgb: 77, 163, 255;
+  --down-rgb: 255, 159, 64;
+  --up: rgb(var(--up-rgb));
+  --down: rgb(var(--down-rgb));
+  --green: var(--up);
+  --green-rgb: var(--up-rgb);
+  --red: var(--down);
+  --red-rgb: var(--down-rgb);
+  --candle-hollow: 1;
+  --ma9-rgb: 245, 245, 245;
+  --ma20-rgb: 195, 195, 195;
+  --ma50-rgb: 150, 150, 150;
+  --ma9: rgb(var(--ma9-rgb));
+  --ma20: rgb(var(--ma20-rgb));
+  --ma50: rgb(var(--ma50-rgb));
+  --ma9-dash: none;
+  --ma20-dash: 6 3;
+  --ma50-dash: 2 3;
+  --ma-vwap-rgb: 120, 120, 120;
+  --ma-vwap: rgb(var(--ma-vwap-rgb));
+  --ma-vwap-dash: 4 4;
+}
+
+/* Morning Brief + CB */
+:root[data-theme="morningbrief"][data-colours="cb"] {
+  --up-rgb: 20, 100, 205;
+  --down-rgb: 172, 76, 0;
+  --up: rgb(var(--up-rgb));
+  --down: rgb(var(--down-rgb));
+  --green: var(--up);
+  --green-rgb: var(--up-rgb);
+  --red: var(--down);
+  --red-rgb: var(--down-rgb);
+  --ma9-rgb: 20, 20, 20;
+  --ma20-rgb: 70, 70, 70;
+  --ma50-rgb: 104, 104, 104;
+  --ma-vwap-rgb: 90, 90, 90;
+  --ma-vwap: rgb(var(--ma-vwap-rgb));
+}
+
+/* Font options (toggle via class on :root) */
+:root.font-default {
+  --font-ui: var(--font-ui-default);
+  --font-mono: var(--font-mono-default);
+  --font-figures: var(--font-figures-default);
+}
+:root.font-geist {
+  --font-ui: "Geist", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "Geist Mono", "IBM Plex Mono", monospace;
+  --font-figures: "Geist Mono", "IBM Plex Mono", monospace;
+}
+:root.font-ibm-plex {
+  --font-ui: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-figures: "IBM Plex Mono", monospace;
+}
+:root.font-inter {
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+  --font-figures: ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+  --font-weight: 600;
+}
+:root.font-inter-only {
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-figures: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-weight: 600;
+}
+:root.font-instrument {
+  --font-ui: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+  --font-figures: "DM Mono", ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+}
+:root.font-system {
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+  --font-figures: ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+}
+
+/* Default font values per theme (set in each theme block above) */
+:root[data-theme="terminal"] {
+  --font-ui-default: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono-default: ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+  --font-figures-default: ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+}
+:root[data-theme="nightwatch"] {
+  --font-ui-default: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono-default: ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+  --font-figures-default: ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+}
+:root[data-theme="ledger"] {
+  --font-ui-default: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono-default: ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+  --font-figures-default: ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+}
+:root[data-theme="morningbrief"] {
+  --font-ui-default: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono-default: ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+  --font-figures-default: ui-monospace, SFMono-Regular, "SF Mono", "Consolas", monospace;
+}

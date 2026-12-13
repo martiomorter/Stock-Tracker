@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Live Market Dashboard — Chart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="theme-boot.js"></script>
+  <link rel="stylesheet" href="theme-tokens.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="popup-window">
+  <header class="popup-header">
+    <div class="header-left">
+      <h1 id="popupTitle" class="symbol-title">Loading…</h1>
+      <div class="price-line" id="priceLine">
+        <span id="priceMain" class="price-main">—</span>
+        <span id="priceChange" class="price-change">—</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="btn-group" id="rangeBtns" role="group" aria-label="Timeframe"></div>
+      <div class="btn-group" id="indicatorBtns" role="group" aria-label="Indicators"></div>
+      <button id="syncBtn" class="btn-icon" title="Sync with main window (S)" aria-label="Sync">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+      </button>
+      <button id="closePopupBtn" class="btn-icon" title="Close (Esc)" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="chart-container">
+    <div class="chart-wrap" id="chartWrap">
+      <canvas id="chartCanvas"></canvas>
+      <div id="crosshair" class="crosshair" aria-hidden="true">
+        <div class="crosshair-v"></div>
+        <div class="crosshair-h"></div>
+        <div class="crosshair-y-label"></div>
+        <div class="crosshair-x-label"></div>
+      </div>
+      <div id="tooltip" class="tooltip" role="tooltip" aria-hidden="true"></div>
+    </div>
+    <div class="stats-bar" id="statsBar" aria-label="Key statistics">
+      <div class="stats-row" id="statsRow"></div>
+      <div class="week52-track" id="week52Track" aria-label="52-week range">
+        <div class="week52-fill" id="week52Fill"></div>
+        <div class="week52-marker" id="week52Marker" aria-hidden="true"></div>
+        <span class="week52-low" id="week52Low"></span>
+        <span class="week52-high" id="week52High"></span>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="chart-core.js"></script>
+<script type="module" src="chart-popup.js"></script>
+</body>
+</html>
